@@ -1163,31 +1163,34 @@ async function renderFinalCard() {
 }
 
 /* ---------- Отправка почты ---------- */
-$('emailInput').addEventListener('input', () => {
-  const v = $('emailInput').value.trim();
-  const ok = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v);
-  $('sendBtn').disabled = !ok;
-  resetIdleTimer();
-});
-
 $('sendBtn').addEventListener('click', async () => {
   if (!finalCardData) return;
   const email = $('emailInput').value.trim();
   $('sendBtn').disabled = true;
   $('sendStatus').textContent = 'Отправляем…';
 
+  // ВСТАВЬТЕ СЮДА ВАШ URL ИЗ ШАГА 2 (без /send в конце, если он там есть)
+  const gatewayUrl = 'https://d5d2irc8r7u6f5psqin7.sk0vql13.apigw.yandexcloud.net';
+
   try {
-    await emailjs.send(EMAILJS_SERVICE_ID, EMAILJS_TEMPLATE_ID, {
-      to_email: email,
-      email: email,
-      image: finalCardData,
-      subject: 'Ваша фото-открытка «Экспорт по лицу»'
+    const response = await fetch(gatewayUrl, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        email: email,
+        image: finalCardData // Это ваша картинка в формате base64
+      })
     });
+
+    if (!response.ok) {
+      throw new Error('Ошибка сервера: ' + response.status);
+    }
+
     $('sendStatus').textContent = 'Отправлено!';
-    setTimeout(startFinale, 700);
+    setTimeout(startFinale, 700); // Переход на финальную страницу
   } catch (err) {
     console.error(err);
-    $('sendStatus').textContent = 'Ошибка отправки. Нажмите «Пропустить» или проверьте настройки EmailJS.';
+    $('sendStatus').textContent = 'Ошибка отправки. Проверьте соединение.';
     $('sendBtn').disabled = false;
   }
 });
