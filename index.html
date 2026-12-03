@@ -157,8 +157,8 @@
   }
   #countryHint { margin-top: 10px; opacity: .7; font-size: .95rem; letter-spacing: .05em; }
 
-  /* Page 4 */
-  #page-editor { justify-content: flex-start; padding: 18px; }
+  /* Page 4 (Редактор) */
+  #page-editor { justify-content: flex-start; padding: 18px 18px 24px; }
   #page-editor h2 {
     font-size: clamp(1.4rem, 3.6vw, 2.4rem);
     font-weight: 800;
@@ -198,6 +198,19 @@
   .logo-choice.selected { border-color: #fff; background: rgba(255,255,255,0.35); box-shadow: 0 0 24px rgba(255,255,255,0.6); }
   .logo-choice.none { font-size: 2rem; color: #fff; font-weight: 300; }
   .logo-choice.none.selected { background: rgba(255,79,163,0.35); }
+  
+  /* Новый блок для выбора текста */
+  .text-choice-col {
+    display: flex; flex-direction: column; gap: 8px; margin-top: 10px;
+  }
+  .text-choice-col button {
+    background: rgba(255,255,255,0.15); border: 1px solid rgba(255,255,255,0.4);
+    color: white; border-radius: 12px; padding: 8px 12px; cursor: pointer;
+    font-size: 0.85rem; transition: all 0.2s;
+  }
+  .text-choice-col button:hover { background: rgba(255,255,255,0.3); }
+  .text-choice-col button.selected { background: #fff; color: #1e3cff; font-weight: bold; }
+
   .pointer-bar {
     width: 46px; height: 46px;
     display: flex; align-items: center; justify-content: center;
@@ -207,7 +220,6 @@
     flex-shrink: 0;
     filter: drop-shadow(0 4px 12px rgba(0,0,0,0.4));
   }
-  .pointer-bar.down { width: auto; height: 34px; margin-top: -4px; font-size: 1.3rem; }
 
   .photo-stage {
     position: relative;
@@ -249,22 +261,48 @@
     background: linear-gradient(to top, rgba(30,60,255,1), rgba(30,60,255,0));
     transition: background .35s ease;
   }
-  #bottomText {
+  
+  /* Обновленный контейнер текста и флагов */
+  #bottomTextContainer {
     position: absolute;
     bottom: 0; left: 0; right: 0;
     height: 20%;
     display: flex; align-items: flex-end; justify-content: center;
     padding: 0 4% 3.2%;
-    font-size: clamp(.7rem, 2.1vh, 1.25rem);
+    gap: 12px;
+    line-height: 1.2;
+    pointer-events: none; /* Чтобы не мешать кликам */
+  }
+  .bottom-flag {
+    height: clamp(14px, 2.5vh, 24px);
+    width: auto;
+    border-radius: 2px;
+    box-shadow: 0 1px 4px rgba(0,0,0,0.4);
+    display: none;
+  }
+  #bottomText {
+    font-size: clamp(0.75rem, 2.8vh, 1.35rem);
     font-weight: 700;
     text-align: center;
     color: #fff;
     text-shadow: 0 2px 10px rgba(0,0,0,0.4);
     word-break: break-word;
-    line-height: 1.2;
+  }
+
+  /* Обновленный нижний ряд контролов */
+  .bottom-controls-row {
+    display: flex; align-items: center; justify-content: center;
+    gap: 24px;
+    margin-top: 16px;
+    width: 100%;
+    flex-wrap: wrap;
+    flex-shrink: 0;
+  }
+  .color-palette {
+    display: flex; gap: 12px; align-items: center;
   }
   .color-btn {
-    width: 40px; height: 40px;
+    width: 36px; height: 36px;
     border-radius: 50%;
     border: 2px solid rgba(255,255,255,0.7);
     cursor: pointer;
@@ -275,19 +313,12 @@
   .color-btn.selected { box-shadow: 0 0 0 3px #fff, 0 0 20px rgba(255,255,255,0.8); transform: scale(1.08); }
 
   #textColorToggle {
-    position: absolute; left: -6px; bottom: 6px; z-index: 10;
-    padding: 10px 14px; font-size: .85rem;
+    padding: 10px 20px; font-size: .9rem;
   }
   #doneBtn {
-    position: absolute; right: -10px; bottom: 6px; z-index: 10;
-    padding: 22px 48px; font-size: 1.3rem; letter-spacing: .1em;
+    padding: 16px 48px; font-size: 1.2rem; letter-spacing: .1em;
     background: linear-gradient(135deg, rgba(255,255,255,0.45), rgba(255,255,255,0.18));
     box-shadow: 0 10px 40px rgba(0,0,0,0.35), inset 0 1px 0 rgba(255,255,255,0.7);
-  }
-  .bottom-color-row {
-    display: flex; align-items: center; gap: 12px;
-    flex-wrap: wrap; justify-content: center;
-    margin-top: 8px;
   }
 
   /* Page 5 */
@@ -346,7 +377,7 @@
   }
   #skipBtn:hover { color: #fff; }
 
-  /* Page 6 */
+  /* Page 6 (Финал) */
   #page-finale { overflow: hidden; }
   #finaleTitle {
     font-size: clamp(2.2rem, 7vw, 5rem);
@@ -357,21 +388,35 @@
     text-align: center;
   }
   @keyframes titlePulse { 0%,100% { transform: scale(1); } 50% { transform: scale(1.08); } }
+  
+  /* Обновленная сцена для центровки */
   #finaleStage {
     position: relative;
-    width: min(88vw, 900px);
+    width: min(90vw, 1000px);
     height: 220px;
     margin-top: 34px;
     z-index: 3;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0 5vw; /* Одинаковые отступы слева и справа */
   }
+  
+  #finaleLogo {
+    height: 90px;
+    max-width: 150px;
+    object-fit: contain;
+    opacity: .85;
+    z-index: 2;
+  }
+  
   #mailboxIcon {
-    position: absolute; top: 50%; right: 0;
-    transform: translateY(-50%);
     font-size: 5rem;
     filter: drop-shadow(0 10px 24px rgba(0,0,0,0.4));
   }
+  
   #flyingCard {
-    position: absolute; top: 50%; left: 0;
+    position: absolute; top: 50%; left: 5vw; /* Начинаем от левого паддинга */
     height: 150px;
     transform: translateY(-50%) scale(.7);
     border-radius: 12px;
@@ -380,20 +425,12 @@
     z-index: 4;
   }
   #flyingCard.fly { animation: flyCard 2.2s cubic-bezier(.45,.05,.55,.95) forwards; }
+  
   @keyframes flyCard {
-    0% { left: 0; opacity: 0; transform: translateY(-50%) scale(.6) rotate(-8deg); }
+    0% { left: 5vw; opacity: 0; transform: translateY(-50%) scale(.6) rotate(-8deg); }
     15% { opacity: 1; }
     70% { opacity: 1; }
     100% { left: calc(100% - 170px); opacity: 0; transform: translateY(-50%) scale(.35) rotate(10deg); }
-  }
-  #finaleLogo {
-    position: absolute; left: 4%; top: 50%;
-    transform: translateY(-50%);
-    height: 90px;
-    max-width: 150px;
-    object-fit: contain;
-    opacity: .85;
-    z-index: 2;
   }
   #confettiCanvas { position: fixed; inset: 0; pointer-events: none; z-index: 1; }
 
@@ -404,7 +441,9 @@
     .pointer-bar { display: none; }
     #readyPreview { max-width: 82vw; max-height: 46vh; }
     .mail-box { min-width: 0; width: 100%; }
-    #textColorToggle, #doneBtn { position: static; margin: 6px; }
+    .bottom-controls-row { flex-direction: column; gap: 12px; }
+    #finaleStage { flex-direction: column; height: auto; gap: 20px; padding: 0; }
+    #flyingCard.fly { animation: none; opacity: 1; left: auto; position: static; transform: none; height: 100px; }
   }
 </style>
 </head>
@@ -448,19 +487,28 @@
       <div class="logo-choice" data-side="tl" data-logo="EO'26-2.png"><img src="EO'26-2.png" alt="EO 2" onerror="this.style.display='none'"></div>
       <div class="logo-choice" data-side="tl" data-logo="EO'26-3.png"><img src="EO'26-3.png" alt="EO 3" onerror="this.style.display='none'"></div>
       <div class="logo-choice none" data-side="tl" data-logo="">✕</div>
+      
+      <!-- Блок выбора текста -->
+      <div class="text-choice-col">
+        <button class="text-choice-btn selected" data-text="1">Текст 1</button>
+        <button class="text-choice-btn" data-text="2">Текст 2</button>
+        <button class="text-choice-btn" data-text="3">Текст 3</button>
+      </div>
     </div>
     <div class="pointer-bar">▶</div>
 
     <div class="photo-stage">
-      <button class="btn small" id="textColorToggle">Текст: белый</button>
       <div id="photoContainer">
         <img id="basePhoto" alt="Открытка">
         <img id="logoTL" alt="Логотип конференции">
         <img id="logoTR" alt="Логотип РЭЦ">
         <div id="bottomGradient"></div>
-        <div id="bottomText">Я хочу экспортировать в —</div>
+        <div id="bottomTextContainer">
+          <img class="bottom-flag" id="bottomFlagLeft" alt="Флаг">
+          <div id="bottomText">Я хочу экспортировать в —</div>
+          <img class="bottom-flag" id="bottomFlagRight" alt="Флаг">
+        </div>
       </div>
-      <button class="btn" id="doneBtn">Готово</button>
     </div>
 
     <div class="pointer-bar">◀</div>
@@ -471,14 +519,19 @@
       <div class="logo-choice none" data-side="tr" data-logo="">✕</div>
     </div>
   </div>
-  <div class="bottom-color-row">
-    <div class="pointer-bar down">▼</div>
-    <button class="color-btn selected" data-color="#1e3cff" style="background:#1e3cff"></button>
-    <button class="color-btn" data-color="#ff3d9a" style="background:#ff3d9a"></button>
-    <button class="color-btn" data-color="#8b2fff" style="background:#8b2fff"></button>
-    <button class="color-btn" data-color="#ff7b2f" style="background:#ff7b2f"></button>
-    <button class="color-btn" data-color="#00c48c" style="background:#00c48c"></button>
-    <button class="color-btn" data-color="#111111" style="background:#111111"></button>
+  
+  <!-- Обновленный ряд кнопок -->
+  <div class="bottom-controls-row">
+    <button class="btn small" id="textColorToggle">Текст: белый</button>
+    <div class="color-palette">
+      <button class="color-btn selected" data-color="#1e3cff" style="background:#1e3cff"></button>
+      <button class="color-btn" data-color="#ff3d9a" style="background:#ff3d9a"></button>
+      <button class="color-btn" data-color="#8b2fff" style="background:#8b2fff"></button>
+      <button class="color-btn" data-color="#ff7b2f" style="background:#ff7b2f"></button>
+      <button class="color-btn" data-color="#00c48c" style="background:#00c48c"></button>
+      <button class="color-btn" data-color="#111111" style="background:#111111"></button>
+    </div>
+    <button class="btn" id="doneBtn">Готово</button>
   </div>
 </div>
 
@@ -500,9 +553,9 @@
 <!-- PAGE 6 -->
 <div class="page" id="page-finale">
   <canvas id="confettiCanvas"></canvas>
-  <img id="finaleLogo" src="EO'26-1.png" alt="Логотип" onerror="this.style.display='none'">
   <div id="finaleTitle">Открытка готова!</div>
   <div id="finaleStage">
+    <img id="finaleLogo" src="EO'26-2.png" alt="Логотип" onerror="this.style.display='none'">
     <img id="flyingCard" alt="Открытка">
     <div id="mailboxIcon">📬</div>
   </div>
@@ -520,6 +573,7 @@ let countryName = '';
 let countryCode = '';
 let currentBottomColor = '#1e3cff';
 let textColor = '#fff';
+let currentTextVariant = 1;
 let confettiTimer = null;
 
 /* ---------- Навигация ---------- */
@@ -759,6 +813,13 @@ $('nextBtn').addEventListener('click', () => {
       $('countryName').textContent = country.name;
     };
     $('countryName').textContent = country.name;
+    
+    // Устанавливаем флаги на открытке
+    $('bottomFlagLeft').src = flagUrl(country.code);
+    $('bottomFlagRight').src = flagUrl(country.code);
+    $('bottomFlagLeft').style.display = 'block';
+    $('bottomFlagRight').style.display = 'block';
+
     showPage('page-country');
 
     setTimeout(() => {
@@ -773,13 +834,24 @@ $('nextBtn').addEventListener('click', () => {
 });
 
 /* ---------- Редактор ---------- */
+function updateBottomText() {
+  const textEl = $('bottomText');
+  if (currentTextVariant === 1) {
+    textEl.textContent = 'Я хочу экспортировать в ' + countryName;
+  } else if (currentTextVariant === 2) {
+    textEl.textContent = 'Экспорт в ' + countryName + ' мне к лицу!';
+  } else if (currentTextVariant === 3) {
+    textEl.textContent = 'Мой товар покорит рынок ' + countryName;
+  }
+}
+
 function openEditor() {
   $('basePhoto').src = capturedPhotoData;
   selectLogo('tl', "EO'26-1.png");
   selectLogo('tr', 'REC-1.png');
   applyBottomColor(currentBottomColor);
   applyTextColor(textColor);
-  $('bottomText').textContent = 'Я хочу экспортировать в ' + countryName;
+  updateBottomText();
   showPage('page-editor');
 }
 
@@ -800,6 +872,17 @@ function selectLogo(side, file) {
 document.querySelectorAll('.logo-choice').forEach(el => {
   el.addEventListener('click', () => {
     selectLogo(el.dataset.side, el.dataset.logo);
+    resetIdleTimer();
+  });
+});
+
+// Обработчики кнопок выбора текста
+document.querySelectorAll('.text-choice-btn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('.text-choice-btn').forEach(b => b.classList.remove('selected'));
+    btn.classList.add('selected');
+    currentTextVariant = parseInt(btn.dataset.text);
+    updateBottomText();
     resetIdleTimer();
   });
 });
@@ -938,7 +1021,6 @@ function wrapText(ctx, text, cx, y, maxW, lineH) {
   }
 }
 
-/* ---------- Безопасная загрузка изображения как dataURL ---------- */
 function toSafeImage(imgEl) {
   return new Promise((resolve) => {
     try {
@@ -997,13 +1079,12 @@ async function renderFinalCard() {
 
   ctx.drawImage(safeBase, 0, 0, W, H);
 
-  // Логотип TL
   const tl = $('logoTL');
   if (isLogoVisible(tl)) {
     const safeTL = await toSafeImage(tl);
     if (safeTL) await drawImgContain(ctx, safeTL, W * 0.03, H * 0.035, W * 0.20, H * 0.11);
   }
-  // Логотип TR
+  
   const tr = $('logoTR');
   if (isLogoVisible(tr)) {
     const safeTR = await toSafeImage(tr);
@@ -1019,15 +1100,53 @@ async function renderFinalCard() {
   ctx.fillStyle = g;
   ctx.fillRect(0, H - gradH, W, gradH);
 
-  // Текст
-  ctx.font = `700 ${Math.round(H * 0.045)}px 'Segoe UI', sans-serif`;
+  // Текст и флаги
+  const text = $('bottomText').textContent;
+  
+  // Настройки шрифта
+  const fontSize = Math.round(Math.max(H * 0.038, 16)); // Чуть увеличили
+  ctx.font = `700 ${fontSize}px 'Segoe UI', sans-serif`;
   ctx.fillStyle = textColor;
   ctx.textAlign = 'center';
   ctx.textBaseline = 'bottom';
   ctx.shadowColor = 'rgba(0,0,0,0.45)';
   ctx.shadowBlur = 12;
-  const text = 'Я хочу экспортировать в ' + countryName;
-  wrapText(ctx, text, W / 2, H - H * 0.045, W * 0.9, Math.round(H * 0.052));
+
+  // Рисуем флаги и текст
+  const flagSize = fontSize * 1.2;
+  const flagGap = fontSize * 0.8;
+  
+  // Временно рисуем текст, чтобы измерить ширину
+  const textWidth = ctx.measureText(text).width;
+  
+  // Позиция по центру
+  const centerX = W / 2;
+  const textY = H - H * 0.045;
+
+  // Левый флаг
+  const leftFlagEl = $('bottomFlagLeft');
+  if (leftFlagEl && leftFlagEl.style.display !== 'none' && leftFlagEl.src) {
+    const safeLeftFlag = await toSafeImage(leftFlagEl);
+    if (safeLeftFlag) {
+      const fx = centerX - (textWidth / 2) - flagGap - flagSize;
+      const fy = textY - flagSize + (fontSize * 0.2);
+      ctx.drawImage(safeLeftFlag, fx, fy, flagSize * 1.5, flagSize);
+    }
+  }
+
+  // Правый флаг
+  const rightFlagEl = $('bottomFlagRight');
+  if (rightFlagEl && rightFlagEl.style.display !== 'none' && rightFlagEl.src) {
+    const safeRightFlag = await toSafeImage(rightFlagEl);
+    if (safeRightFlag) {
+      const fx = centerX + (textWidth / 2) + flagGap;
+      const fy = textY - flagSize + (fontSize * 0.2);
+      ctx.drawImage(safeRightFlag, fx, fy, flagSize * 1.5, flagSize);
+    }
+  }
+
+  // Рисуем сам текст
+  wrapText(ctx, text, centerX, textY, W * 0.75, Math.round(fontSize * 1.3));
 
   try {
     return canvas.toDataURL('image/jpeg', 0.92);
@@ -1037,7 +1156,7 @@ async function renderFinalCard() {
 }
 
 /* ================================================================
-   ОТПРАВКА ПОЧТЫ ЧЕРЕЗ YANDEX CLOUD API GATEWAY
+   ОТПРАВКА ПОЧТЫ
    ================================================================ */
 $('sendBtn').addEventListener('click', async () => {
   if (!finalCardData) return;
@@ -1045,7 +1164,6 @@ $('sendBtn').addEventListener('click', async () => {
   $('sendBtn').disabled = true;
   $('sendStatus').textContent = 'Отправляем…';
 
-  // ВСТАВЛЕН ВАШ ПРАВИЛЬНЫЙ URL С /send НА КОНЦЕ
   const gatewayUrl = 'https://d5d2irc8r7u6f5psqin7.sk0vql13.apigw.yandexcloud.net/send';
 
   try {
@@ -1080,8 +1198,7 @@ $('skipBtn').addEventListener('click', () => {
 /* ---------- Финал ---------- */
 function startFinale() {
   $('flyingCard').src = finalCardData;
-  const tl = $('logoTL');
-  if (tl.getAttribute('src')) $('finaleLogo').src = tl.src;
+  // Логотип теперь жестко задан в HTML (EO'26-2.png)
 
   showPage('page-finale');
 
